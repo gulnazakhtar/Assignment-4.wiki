@@ -58,3 +58,78 @@ void enQueue( int num)
 
 **STACK**
 
+public class Stackinjava {
+   public int[] stk=new int[10]; 
+    public int top;
+  public  Stackinjava() {
+    this.top= -1;
+}
+  // is empty
+     public boolean isempty(){
+             if (this.top == -1)
+                return true;
+                else
+                return false;
+    }
+   // isfull
+    
+    public boolean isfull(){
+        if (this.top == (10-1))
+                return true;
+                else
+                return false;
+    }
+    
+     // push 
+     public void push (int num){
+         if (isfull()== true){
+             
+             System.out.println("stack is full");
+         }
+         else{
+              //System.out.println("push elemnt");
+             this.top=this.top+1;
+            this.stk[this.top]=num;
+         }
+     }
+     public int pop(){
+    int num = 0;
+         if(isempty() == true){
+            System.out.println("stack is empty");
+         }
+         else{
+              System.out.println("pop elemnt");
+              num = this.stk[this.top];
+              this.top=this.top-1;
+               System.out.println(num+ " ");
+         }
+         return num;
+     }
+     public void display(){
+    if(isempty()==true)
+    {
+        System.out.println("stack is empty");
+    }
+    else
+    {
+        System.out.println("display the stack elements:");
+        for(int c=this.top;c>=0;c--) {
+            System.out.print(stk[c] + " ");
+
+        }
+        System.out.println();
+    }
+     }
+    
+    public static void main(String[] args) {
+        Stackinjava obj = new Stackinjava();
+       obj.push(10); 
+       obj.push(110); 
+       obj.push(120); 
+       obj.display();
+       obj.pop(); 
+       obj.display();
+    }
+       
+    }
+    
